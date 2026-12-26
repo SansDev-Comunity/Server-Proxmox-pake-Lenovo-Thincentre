@@ -17,13 +17,13 @@ Tab General
 - VM ID: biarkan default (misal 100)
 - Resource Pool: kosongkan
 
-Tab OS
+# Tab OS
 
 - ISO image: pilih ISO yang sudah diupload
 - Type: Linux (untuk Ubuntu/Debian)
 - Guest OS: pilih versi paling mendekati
 
-Tab System
+# Tab System
 
 - Machine: q35 (modern) — i440fx hanya untuk OS lama
 - BIOS: SeaBIOS untuk belajar; OVMF (UEFI) kalau butuh UEFI/Secure Boot
@@ -31,7 +31,7 @@ Tab System
 - QEMU Agent: ☑ centang (nanti install qemu-guest-agent di dalam VM)
 - Add TPM: tidak perlu untuk Linux biasa
 
-Tab Disks
+# Tab Disks
 
 - Bus/Device: SCSI (atau VirtIO Block)
 - Storage: local-lvm
@@ -39,29 +39,31 @@ Tab Disks
 - Discard: ☑ (untuk SSD)
 - SSD emulation: ☑ jika storage-mu SSD
 
-Tab CPU
+# Tab CPU
 
 - Sockets: 1, Cores: 2
 - Type: host (paling cepat; x86-64-v2-AES kalau nanti mau live migration)
 
-Tab Memory
+# Tab Memory
 
 - Memory (MiB): 2048 atau 4096
 - Ballooning: biarkan default
 
-Tab Network
+# Tab Network
 - Bridge: vmbr0
 - Model: VirtIO (paravirtualized)
 - Firewall: ☑ centang (default)
 - IP: biarkan DHCP dulu untuk VM pertama → lebih gampang
-Tab Confirm → Finish
+
+#Tab Confirm → Finish
+
 2. Start & install OS
 1. Pilih VM → Start
 2. Klik Console (noVNC) → muncul installer.
 3. Ikuti installer sampai selesai, lalu reboot.
 4. Penting: setelah selesai, keluarkan ISO supaya tidak boot ke installer lagi:
 - VM → Hardware → pilih CD/DVD → Edit → Do not use any media → OK, atau ubah Boot Order.
-3. Cek VM jalan & terhubung
+# 3. Cek VM jalan & terhubung
 Dari console VM:
 ip -br a            # lihat IP dari DHCP
 ping -c 3 8.8.8.8   # tes internet
